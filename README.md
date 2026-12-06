@@ -1,4 +1,4 @@
-English version: [README_EN.md](README_EN.md) ｜ 证据与方法细节：[docs/evidence.md](docs/evidence.md)
+English version: [README_EN.md](README_EN.md) ｜ 证据与方法细节：[docs/evidence.md](docs/evidence.md) ｜ Min SS 技术附录（指纹/验收）：[docs/technical-notes.md](docs/technical-notes.md)
 
 # Sony ZV-1 解锁 ISO AUTO 最小快门速度（Min SS）与 FTP 传输 — 实机验证笔记
 
