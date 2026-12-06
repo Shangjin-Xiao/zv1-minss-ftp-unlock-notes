@@ -1,4 +1,4 @@
-中文版：[README.md](README.md) ｜ Evidence & method details (Chinese): [docs/evidence.md](docs/evidence.md)
+中文版：[README.md](README.md) ｜ Evidence & method details (Chinese): [docs/evidence.md](docs/evidence.md) ｜ Min SS technical appendix (fingerprints/verification): [docs/technical-notes_EN.md](docs/technical-notes_EN.md)
 
 # Sony ZV-1: Unlocking ISO AUTO Minimum Shutter Speed (Min SS) and FTP Transfer — Verified Notes
 
