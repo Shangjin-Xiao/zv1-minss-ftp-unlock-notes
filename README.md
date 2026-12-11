@@ -4,6 +4,8 @@ English version: [README_EN.md](README_EN.md) ｜ 证据与方法细节：[docs/
 
 2026-12-06 在一台国行 Sony ZV-1（固件 2.01）上实测通过的记录。本仓库只放文档。
 
+> ⚠️ 作者没装 [MaxDYF/ZV1-Custom](https://github.com/MaxDYF/ZV1-Custom) 的 LUT 包，只验证了 5GHz、FTP、最小快门速度三者共存。已有叠装用户一例嫁接成功、一例差点变砖，没有验证过的叠装方法。如果你装了那个 LUT 包，机器状态不同，方案可能要调整，别直接照搬。
+
 ## 实测结果
 
 ZV-1 固件里有两项被机型配置关掉的功能，本次均已在真机上开启并验证可用：
