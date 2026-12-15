@@ -29,6 +29,18 @@ No WBI warm-boot snapshot clearing was needed this time; both features became ac
 - **Space & dependencies**: The five donor libraries total ~0.6 MiB against ~9.8 MiB free in `/usr`; no SD-card symlink workarounds were used.
 - **Symbol & patch isolation**: Pre-write checks confirmed that all four modified libraries keep identical `DT_NEEDED` entries and dynamic symbol sets to stock (no new cross-library dependencies). The Min SS bytes, FTP bytes, and the earlier 1-byte 5GHz patch do not overlap.
 
+## Known Side Effects & WBI Warnings
+
+If `/dev/nflasha5`'s WBI warm-boot snapshot header was already cleared on the camera (for example, during the earlier 5 GHz unlock or other `/usr` mods, or if you clear it later for a stale snapshot), the following verified facts and warnings apply:
+
+- **Known side effect (slower cold boot after ~1 day or battery pull)**: After clearing the `/dev/nflasha5` WBI header, short power-offs (minutes to a few hours, relying on LPDDR self-refresh) still resume almost instantly. However, **the first cold boot after ~1 day (once RAM loses power) or after removing the battery slows down from the stock ~0.5–1 s to ~3–5 s** (falling back to a full Linux cold boot), and normal power cycles **do not** automatically rebuild the WBI snapshot. This does not harm the hardware or flash memory itself, but it noticeably impacts quick-snap responsiveness—weigh this trade-off before proceeding.
+- **Cannot be bypassed by "reflashing stock then reapplying the unlock"**: Although an official firmware update package restores the stock `WBI1` snapshot, reapplying `/usr` patches afterward still requires clearing the old snapshot; otherwise the stale snapshot overwrites the updated menu or conflicts with newly added `.so` libraries.
+- **Critical warnings**:
+  - **Never flash a pre-unlock `a5.p1.img` backup back to `/dev/nflasha5`**: doing so breaks the unlock, and because this guide adds 5 donor `.so` files under `/usr/lib/`, restoring an old snapshot can trigger crashes or a boot loop due to ext2 inode mismatches;
+  - **Never bypass `im.elf` by running `echo warm > /sys/power/state` directly in `serviceshell`**: high risk of deadlock, black screen, or bricking the camera;
+  - **Do not blindly attempt factory BIS self-baking (writing an `"invl"` header) on real hardware**: ZV-1 has no verified hardware unbrick fallback for this yet—do not try it without thorough prior verification.
+- **Daily mitigation tips**: When not transferring photos, turn off the FTP transfer function and Bluetooth power-off connection in the camera menu to extend the LPDDR self-refresh retention window and reduce Wi-Fi scan delay on cold boot.
+
 ## Risks & Disclaimer
 
 - **Trademarks**: This is an independent technical record; Sony, ZV-1 and related marks belong to their respective owners.
